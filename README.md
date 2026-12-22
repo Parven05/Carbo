@@ -2,7 +2,9 @@
 
 A learning prototype for training and evaluating machine learning models using construction datasets.
 
-![Carbo showing a linear regression experiment](docs/images/carbo.png)
+<p align="center">
+  <img src="docs/images/carbo.png" alt="Carbo showing a linear regression experiment" width="550">
+</p>
 
 ## Getting started
 
