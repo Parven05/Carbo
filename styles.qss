@@ -1,69 +1,65 @@
-/* General Widget Styles */
 QWidget {
-    font-family: Arial, sans-serif;
-    font-size: 12px; /* Smaller font size */
-    background-color: #f5f5f5; /* Light gray background for overall clean look */
-    color: #333; /* Dark gray text color for readability */
+    background-color: #f4f7f5;
+    color: #20352e;
+    font-family: "Segoe UI";
+    font-size: 13px;
 }
-
-/* QLabel Styles */
-QLabel {
-    color: #333;
-    font-size: 12px; /* Smaller font size for labels */
-    margin-bottom: 6px; /* Space below labels */
+QLabel#heading {
+    font-size: 28px;
+    font-weight: bold;
+    color: #184d3b;
 }
-
-/* QLineEdit Styles */
-QLineEdit {
-    border: 1px solid #ddd; /* Light gray border */
-    border-radius: 4px; /* Slightly smaller radius for a modern look */
-    padding: 8px; /* More padding for better text spacing */
-    margin-bottom: 10px; /* Space below line edits */
-    background-color: #e0e0e0; /* Slightly darker gray for inputs */
-    font-size: 12px; /* Smaller font size */
+QLabel#muted {
+    color: #526961;
 }
-
-/* QComboBox Styles */
-QComboBox {
-    border: 1px solid #ddd; /* Light gray border */
-    border-radius: 4px; /* Slightly smaller radius for a modern look */
-    padding: 8px; /* More padding for better text spacing */
-    margin-bottom: 10px; /* Space below combo boxes */
-    background-color: #e0e0e0; /* Slightly darker gray for combo boxes */
-    font-size: 12px; /* Smaller font size */
+QComboBox, QSpinBox {
+    background-color: #ffffff;
+    border: 1px solid #b8c9c1;
+    border-radius: 5px;
+    padding: 7px 10px;
+    min-height: 20px;
 }
-
-QComboBox::drop-down {
-    border-left: 1px solid #ddd; /* Match the border of the combo box */
+QComboBox:focus, QSpinBox:focus {
+    border: 2px solid #287b5f;
 }
-
-/* QPushButton Styles */
+QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    selection-background-color: #dceee6;
+    selection-color: #20352e;
+}
 QPushButton {
-    background-color: #92c730; /* Modern green background */
-    border: none;
-    color: white; /* White text for contrast */
-    padding: 10px 20px; /* Adjusted padding for a modern button look */
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 12px; /* Smaller font size */
-    margin: 6px 0; /* Vertical margin for spacing */
-    border-radius: 4px; /* Consistent with other elements */
-    cursor: pointer;
+    background-color: #216c52;
+    color: #ffffff;
+    border: 1px solid #216c52;
+    border-radius: 5px;
+    padding: 10px 18px;
+    font-weight: bold;
 }
-
 QPushButton:hover {
-    background-color: #78a328; /* Darker green on hover */
+    background-color: #19563f;
 }
-
 QPushButton:pressed {
-    background-color: #5a8e23; /* Even darker green when pressed */
+    background-color: #124331;
 }
-
-/* QTextEdit Styles */
-QTextEdit {
-    background-color: #2C2C2C; /* Dark gray background */
-    color: white; /* White text */
-    border: none; /* No border */
-    padding: 10px; /* Padding for better text spacing */
+QPushButton:disabled {
+    background-color: #d1dbd6;
+    border-color: #d1dbd6;
+    color: #526961;
+}
+QTableWidget {
+    background-color: #ffffff;
+    alternate-background-color: #edf4f0;
+    border: 1px solid #b8c9c1;
+    border-radius: 5px;
+    gridline-color: #e1e9e4;
+    selection-background-color: #d3eadf;
+    selection-color: #20352e;
+}
+QHeaderView::section {
+    background-color: #dfebe5;
+    color: #20352e;
+    border: none;
+    border-bottom: 1px solid #b8c9c1;
+    padding: 8px;
+    font-weight: bold;
 }

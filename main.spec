@@ -1,37 +1,21 @@
 # -*- mode: python ; coding: utf-8 -*-
 
-
 a = Analysis(
-    ['main.py'],
+    ["main.py"],
     pathex=[],
-    binaries=[
-        ('bin/xgboost/lib/xgboost.dll', 'xgboost/lib')
-    ],
+    binaries=[],
     datas=[
-        ('models', 'models'),
-        ('resources', 'resources'),
-        ('styles.qss', '.'),
-        ('bin/xgboost/VERSION', 'xgboost'),
+        ("data/*.csv", "data"),
+        ("resources/images/favicon.png", "resources/images"),
+        ("styles.qss", "."),
     ],
-    hiddenimports=[
-        'pickle', 'sklearn', 'sklearn.base', 'sklearn.compose', 'sklearn.datasets', 
-        'sklearn.ensemble', 'sklearn.exceptions', 'sklearn.feature_extraction', 
-        'sklearn.feature_selection', 'sklearn.impute', 'sklearn.kernel_approximation', 
-        'sklearn.kernel_ridge', 'sklearn.linear_model', 'sklearn.metrics', 
-        'sklearn.model_selection', 'sklearn.multioutput', 'sklearn.neighbors', 
-        'sklearn.neural_network', 'sklearn.pipeline', 'sklearn.preprocessing', 
-        'sklearn.random_projection', 'sklearn.svm', 'sklearn.tree', 
-        'sklearn.utils', 'xgboost', 'xgboost.core', 'xgboost.compat', 
-        'xgboost.training', 'xgboost.plotting', 'xgboost.callback', 
-        'xgboost.sklearn', 'pandas'
-    ],
+    hiddenimports=[],
     hookspath=[],
-    hooksconfig={},
     runtime_hooks=[],
     excludes=[],
     noarchive=False,
-    optimize=0,
 )
+
 pyz = PYZ(a.pure)
 
 exe = EXE(
@@ -40,17 +24,9 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='Carbon Predictor',
+    name="Carbon ML Lab",
     debug=False,
-    bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
-    upx_exclude=[],
-    runtime_tmpdir=None,
+    upx=False,
     console=False,
-    disable_windowed_traceback=False,
-    argv_emulation=False,
-    target_arch=None,
-    codesign_identity=None,
-    entitlements_file=None,
 )

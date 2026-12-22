@@ -1,35 +1,59 @@
-![Source](https://badgen.net/badge/Source/Research/blue)
-![License](https://badgen.net/badge/license/MIT/green)
+# Carbon ML Lab
 
-# _Disclaimer_
-This project might not have precise data on model performance and accuracy, but it can give a general overview of machine learning models using Orange and some Python libraries.
+An educational prototype for learning supervised machine learning with construction-related datasets. The project uses regression to explore training, preprocessing, evaluation, and model comparison.
 
-# Carbon Emission Predictor (CO₂)
+The bundled draft datasets contain input features rather than measured emission targets. Each exercise calculates its target by multiplying selected numeric features, then trains regressors to approximate that formula. The results are useful for studying model behavior and do not establish real-world carbon accounting accuracy.
 
-![carbon](https://github.com/user-attachments/assets/8c00db18-4b69-41ba-a368-6cefe175a758)
+## Setup
 
-Carbon emission calculator using Machine learning. This involves testing with a variety of models including Artificial Neural Networks (ANN), K-Nearest Neighbors (KNN), Linear Regression, Support Vector Machines (SVM), Random Forest, Gradient Boosting, AdaBoost, and Decision Trees.
+Use Python 3.11–3.13. From the repository directory, create an environment and install the dependencies.
 
-# Analysis
-[Model Performance & Analysis](https://drive.google.com/drive/folders/1BUBQCnkgwcWpBDI7zol2hwN2HftznDDr?usp=sharing)
-
-# Dependencies
-You must have Python installed and the following libraries to view the project:
-```
-# Versions
-- orange3:            3.37.0
-- scikit-learn:        1.3.2
-- PySide6:             6.7.2
-- matplotlib:         3.9.1
-- pandas:              2.2.2
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python main.py
 ```
 
-# Installation Instructions
-1. Navigate to the [latest release page](https://github.com/Parven05/Carbon-Predictor/releases/tag/v1) and download the **carbon-predictor.zip** file.  
-2. Extract the zip file using a tool like WinRAR or 7-Zip.  
-3. Open the extracted folder and double-click the executable file named **Carbon Predictor** to launch the program.
-   
-# Build
-[xgboost.dll](https://drive.google.com/drive/folders/1ASRLZbcUZqqbVnTVvmMzKTux363OtleJ?usp=sharing)
+The graphical lab lets you choose one of five datasets, select a regression model or compare all models, adjust the test split, set a random seed, and inspect metrics and example predictions.
 
-When building your project into an executable using PyInstaller, include the DLL and version file in a folder named "bin". You can either place the "bin" folder inside your project's source directory. This ensures that the main.spec file correctly resolves its dependencies.
+## Training from the command line
+
+```powershell
+.venv\Scripts\python -m train --stage A1
+.venv\Scripts\python -m train --stage A3 --model "Random forest" --test-size 0.3 --seed 42
+```
+
+The original individual scripts under `train/` also run the corresponding stages.
+
+| Stage | Dataset | Target formula |
+| --- | --- | --- |
+| A1 | Production | Mass × factor |
+| A2 | Transport to factory | Mass × distance × fuel rate × factor |
+| A3 | Manufacturing | Quantity × fuel rate × hours × factor |
+| A4 | Transport to site | Mass × distance × fuel rate × factor |
+| A5 | Construction | Quantity × fuel rate × hours × factor |
+
+## Learning workflow
+
+1. Load the corresponding CSV from `data/` and select the category and numeric features. Remove invalid and duplicate feature rows.
+2. Calculate the illustrative target from the numeric features.
+3. Split into training and held-out test rows using a reproducible random seed.
+4. Fit one-hot encoding and scaling on the training data through a scikit-learn pipeline.
+5. Train the selected regressors using the same split. Compare the mean baseline, linear regression, K-nearest neighbors, decision tree, random forest and gradient boosting.
+6. Examine the held-out metrics and prediction errors. MAE and RMSE measure error magnitude. R² measures explained variation and can be negative.
+
+Experiment with the random seed and test fraction to see how metrics change. Exact duplicate examples are removed before splitting, but similar observations can occur in both subsets. This is an introductory holdout evaluation.
+
+The A4 transport dataset contains many repeated examples (1,000 source rows and 78 unique feature rows), making it a useful exercise in how dataset quality affects training and evaluation.
+
+The historical pickle files in `models/` are retained for reference. The lab trains new models in memory from raw data, so running it does not require loading old serialized models.
+
+## Optional packaging
+
+```powershell
+.venv\Scripts\python -m pip install pyinstaller
+.venv\Scripts\python -m PyInstaller main.spec
+.venv\Scripts\python release.py
+```
+
+The release script creates a source archive in `release/` and includes the executable if it has been built.
