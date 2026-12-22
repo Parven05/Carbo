@@ -1,9 +1,5 @@
 # Carbo
 
-<p align="center">
-  <img src="docs/images/carbo.png" alt="Carbo showing a linear regression experiment" width="550">
-</p>
-
 An educational prototype for training and evaluating machine learning models using draft construction datasets.
 
 ## Getting started
