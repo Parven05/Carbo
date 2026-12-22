@@ -1,10 +1,10 @@
 # Carbo
 
-A learning prototype for training and evaluating machine learning models using construction datasets.
-
 <p align="center">
   <img src="docs/images/carbo.png" alt="Carbo showing a linear regression experiment" width="550">
 </p>
+
+A learning prototype for training and evaluating machine learning models using construction datasets.
 
 ## Getting started
 
@@ -28,15 +28,15 @@ Start with the [beginner's guide](docs/guide.md) to learn how the models are tra
 
 ## Project structure
 
-| File or folder | Purpose |
-| --- | --- |
-| `main.py` | Application entry point |
-| `app.py` | Desktop interface |
-| `training.py` | Data preparation, model training and evaluation |
-| `styles.qss` | Interface styles |
-| `data/` | Five datasets and the source workbook |
-| `docs/` | Learning guide and screenshots |
-| `requirements.txt` | Python dependencies |
+| File or folder     | Purpose                                         |
+| ------------------ | ----------------------------------------------- |
+| `main.py`          | Application entry point                         |
+| `app.py`           | Desktop interface                               |
+| `training.py`      | Data preparation, model training and evaluation |
+| `styles.qss`       | Interface styles                                |
+| `data/`            | Five datasets and the source workbook           |
+| `docs/`            | Learning guide and screenshots                  |
+| `requirements.txt` | Python dependencies                             |
 
 ## Stack
 
