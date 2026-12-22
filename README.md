@@ -4,7 +4,9 @@
   <img src="docs/images/carbo.png" alt="Carbo showing a linear regression experiment" width="550">
 </p>
 
-An educational prototype for training and evaluating machine learning models using draft construction datasets. Built solely for learning and experimentation, with production use and real-world emissions assessment outside its scope.
+An educational prototype for training and evaluating machine learning models using draft construction datasets.
+
+**This project is a prototype for learning and experimentation only. It is not intended for production use.**
 
 ## Getting started
 
