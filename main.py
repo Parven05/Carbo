@@ -1,6 +1,7 @@
 """Launch Carbo or run a regression experiment from the terminal."""
 
 import argparse
+import sys
 
 
 def train(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
@@ -50,4 +51,14 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except ModuleNotFoundError as error:
+        if error.name not in {"numpy", "pandas", "sklearn", "PySide6"}:
+            raise
+        print(
+            f"Missing package: {error.name}. Install requirements with "
+            "python -m pip install -r requirements.txt.",
+            file=sys.stderr,
+        )
+        raise SystemExit(1) from None
