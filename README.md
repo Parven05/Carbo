@@ -4,7 +4,7 @@
   <img src="docs/images/carbo.png" alt="Carbo showing a linear regression experiment" width="550">
 </p>
 
-A learning prototype for training and evaluating machine learning models using construction datasets.
+An educational prototype for training and evaluating machine learning models using draft construction datasets. Built solely for learning and experimentation, with production use and real-world emissions assessment outside its scope.
 
 ## Getting started
 
@@ -44,6 +44,6 @@ Python · scikit-learn · pandas · NumPy · PySide6
 
 ## AI assistance
 
-GPT Sol assisted with the project, primarily with the GUI implementation, and also helped refine the training code, documentation and packaging.
+Carbo is a revival of an older personal project with assistance from GPT Sol, primarily for the GUI implementation, with additional support for training code, documentation and packaging.
 
 [MIT License](LICENSE)
