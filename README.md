@@ -1,8 +1,10 @@
 # Carbo
 
-An educational prototype for experimenting with regression models using construction datasets.
+A learning prototype for training and evaluating machine learning models using construction datasets.
 
-## Run
+![Carbo showing a linear regression experiment](docs/images/carbo.png)
+
+## Getting started
 
 Requires Python 3.11–3.13.
 
@@ -12,28 +14,27 @@ py -3.12 -m venv .venv
 .venv\Scripts\python main.py
 ```
 
-Train from the terminal.
+Run an experiment from the terminal.
 
 ```powershell
 .venv\Scripts\python main.py train --dataset production
 ```
 
+## Documentation
+
+Start with the [beginner's guide](docs/guide.md) to learn how the models are trained, how to run an experiment and how to interpret the results.
+
 ## Project structure
 
-```text
-main.py           Entry point
-app.py            Desktop interface
-training.py       Data preparation, training and evaluation
-styles.qss        Interface styles
-data/             Five datasets and the source workbook
-requirements.txt  Dependencies
-```
-
-## Experiments
-
-Compare six regression models using reproducible train/test splits, MAE, RMSE and R². The datasets cover production, factory transport, manufacturing, site transport and construction.
-
-Targets are calculated from draft data for learning purposes.
+| File or folder | Purpose |
+| --- | --- |
+| `main.py` | Application entry point |
+| `app.py` | Desktop interface |
+| `training.py` | Data preparation, model training and evaluation |
+| `styles.qss` | Interface styles |
+| `data/` | Five datasets and the source workbook |
+| `docs/` | Learning guide and screenshots |
+| `requirements.txt` | Python dependencies |
 
 ## Stack
 
