@@ -1,14 +1,8 @@
-# Carbon ML Lab
+# Carbo
 
-A Python prototype for learning machine learning through construction-related regression experiments.
+An educational prototype for experimenting with regression models using construction datasets.
 
-## Features
-
-- Train and compare six regression models, including a mean baseline.
-- Explore preprocessing, reproducible train/test splits and model evaluation.
-- Compare MAE, RMSE, R² and sample predictions.
-
-## Getting started
+## Run
 
 Requires Python 3.11–3.13.
 
@@ -18,28 +12,31 @@ py -3.12 -m venv .venv
 .venv\Scripts\python main.py
 ```
 
-Run an experiment from the terminal.
+Train from the terminal.
 
 ```powershell
-.venv\Scripts\python -m train --stage A1
+.venv\Scripts\python main.py train --dataset production
 ```
 
-## Datasets
+## Project structure
 
-| Stage | Dataset |
-| :--- | :--- |
-| A1 | Production |
-| A2 | Transport to factory |
-| A3 | Manufacturing |
-| A4 | Transport to site |
-| A5 | Construction |
+```text
+main.py           Entry point
+app.py            Desktop interface
+training.py       Data preparation, training and evaluation
+styles.qss        Interface styles
+data/             Five datasets and the source workbook
+requirements.txt  Dependencies
+```
 
-The draft datasets use calculated emission targets for learning purposes. Model results are experimental and do not establish real-world emissions accuracy.
+## Experiments
 
-## Built with
+Compare six regression models using reproducible train/test splits, MAE, RMSE and R². The datasets cover production, factory transport, manufacturing, site transport and construction.
+
+Targets are calculated from draft data for learning purposes.
+
+## Stack
 
 Python · scikit-learn · pandas · NumPy · PySide6
 
-## License
-
-[MIT](LICENSE)
+[MIT License](LICENSE)
