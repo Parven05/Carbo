@@ -16,7 +16,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeRegressor
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent
 
 TRANSPORT_FEATURES = (
     "Mass_used", "Distance_traveled", "Fuel_consumption_rate",
@@ -29,9 +29,8 @@ EQUIPMENT_FEATURES = (
 
 
 @dataclass(frozen=True)
-class Stage:
+class Dataset:
     name: str
-    filename: str
     category: str
     numeric: tuple[str, ...]
 
@@ -40,33 +39,36 @@ class Stage:
         return (self.category, *self.numeric)
 
 
-STAGES = {
-    "A1": Stage(
-        "Production", "A1-Production-Training.csv", "Raw_material",
+DATASETS = {
+    "production": Dataset(
+        "Production", "Raw_material",
         ("Mass_used", "Carbon_emission_factor"),
     ),
-    "A2": Stage(
-        "Transport to factory", "A2-Transportation-to-Factory-Training.csv",
-        "Raw_material", TRANSPORT_FEATURES,
+    "factory_transport": Dataset(
+        "Transport to factory", "Raw_material", TRANSPORT_FEATURES,
     ),
-    "A3": Stage(
-        "Manufacturing", "A3-Manufacturing-Training.csv",
-        "Manufacturing_equipment", EQUIPMENT_FEATURES,
+    "manufacturing": Dataset(
+        "Manufacturing", "Manufacturing_equipment", EQUIPMENT_FEATURES,
     ),
-    "A4": Stage(
-        "Transport to site", "A4-Transportation-to-Site-Training.csv",
-        "Materials", TRANSPORT_FEATURES,
+    "site_transport": Dataset(
+        "Transport to site", "Materials", TRANSPORT_FEATURES,
     ),
-    "A5": Stage(
-        "Construction", "A5-Construction-Training.csv", "Machinery",
-        EQUIPMENT_FEATURES,
+    "construction": Dataset(
+        "Construction", "Machinery", EQUIPMENT_FEATURES,
     ),
 }
 
-MODEL_NAMES = (
-    "Mean baseline", "Linear regression", "K-nearest neighbors",
-    "Decision tree", "Random forest", "Gradient boosting",
-)
+MODELS = {
+    "Mean baseline": lambda seed: DummyRegressor(strategy="mean"),
+    "Linear regression": lambda seed: LinearRegression(),
+    "K-nearest neighbors": lambda seed: KNeighborsRegressor(n_neighbors=5),
+    "Decision tree": lambda seed: DecisionTreeRegressor(random_state=seed),
+    "Random forest": lambda seed: RandomForestRegressor(
+        n_estimators=100, random_state=seed, n_jobs=1
+    ),
+    "Gradient boosting": lambda seed: GradientBoostingRegressor(random_state=seed),
+}
+MODEL_NAMES = tuple(MODELS)
 
 
 @dataclass
@@ -87,19 +89,20 @@ class Experiment:
     results: list[ModelResult]
 
 
-def load_dataset(stage: Stage) -> tuple[pd.DataFrame, pd.Series, int]:
+def load_dataset(dataset_name: str) -> tuple[pd.DataFrame, pd.Series, int]:
     """Load usable unique observations and calculate the illustrative target."""
-    raw = pd.read_csv(ROOT / "data" / stage.filename)
-    features = raw.loc[:, list(stage.features)].copy()
-    features[stage.category] = features[stage.category].astype("string").str.strip()
-    numeric_columns = list(stage.numeric)
+    dataset = DATASETS[dataset_name]
+    raw = pd.read_csv(ROOT / "data" / f"{dataset_name}.csv")
+    features = raw.loc[:, list(dataset.features)].copy()
+    features[dataset.category] = features[dataset.category].astype("string").str.strip()
+    numeric_columns = list(dataset.numeric)
     features[numeric_columns] = features[numeric_columns].apply(
         pd.to_numeric, errors="coerce"
     )
     numeric = features[numeric_columns]
     valid = (
-        features[stage.category].notna()
-        & features[stage.category].ne("")
+        features[dataset.category].notna()
+        & features[dataset.category].ne("")
         & np.isfinite(numeric).all(axis=1)
         & numeric.ge(0).all(axis=1)
     )
@@ -108,42 +111,32 @@ def load_dataset(stage: Stage) -> tuple[pd.DataFrame, pd.Series, int]:
     return features, target, len(raw) - len(features)
 
 
-def build_pipeline(stage: Stage, name: str, seed: int) -> Pipeline:
+def build_pipeline(dataset: Dataset, name: str, seed: int) -> Pipeline:
     """Fit preprocessing and regression together using training rows only."""
-    models = {
-        "Mean baseline": DummyRegressor(strategy="mean"),
-        "Linear regression": LinearRegression(),
-        "K-nearest neighbors": KNeighborsRegressor(n_neighbors=5),
-        "Decision tree": DecisionTreeRegressor(random_state=seed),
-        "Random forest": RandomForestRegressor(
-            n_estimators=100, random_state=seed, n_jobs=1
-        ),
-        "Gradient boosting": GradientBoostingRegressor(random_state=seed),
-    }
     preprocessor = ColumnTransformer(
         [
-            ("numeric", StandardScaler(), list(stage.numeric)),
-            ("category", OneHotEncoder(handle_unknown="ignore"), [stage.category]),
+            ("numeric", StandardScaler(), list(dataset.numeric)),
+            ("category", OneHotEncoder(handle_unknown="ignore"), [dataset.category]),
         ]
     )
-    return Pipeline([("preprocess", preprocessor), ("regressor", models[name])])
+    return Pipeline([("preprocess", preprocessor), ("regressor", MODELS[name](seed))])
 
 
 def run_experiment(
-    stage_code: str,
+    dataset_name: str,
     model_names: tuple[str, ...] = MODEL_NAMES,
     test_size: float = 0.2,
     seed: int = 42,
 ) -> Experiment:
     """Compare regressors against one reproducible holdout split."""
-    stage = STAGES[stage_code]
-    features, target, removed = load_dataset(stage)
+    dataset = DATASETS[dataset_name]
+    features, target, removed = load_dataset(dataset_name)
     x_train, x_test, y_train, y_test = train_test_split(
         features, target, test_size=test_size, random_state=seed
     )
     results = []
     for name in model_names:
-        pipeline = build_pipeline(stage, name, seed)
+        pipeline = build_pipeline(dataset, name, seed)
         pipeline.fit(x_train, y_train)
         predictions = pipeline.predict(x_test)
         results.append(
