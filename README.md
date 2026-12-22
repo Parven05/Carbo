@@ -42,4 +42,8 @@ Start with the [beginner's guide](docs/guide.md) to learn how the models are tra
 
 Python · scikit-learn · pandas · NumPy · PySide6
 
+## AI assistance
+
+GPT Sol assisted with the project, primarily with the GUI implementation, and also helped refine the training code, documentation and packaging.
+
 [MIT License](LICENSE)
