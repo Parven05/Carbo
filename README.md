@@ -44,8 +44,6 @@ Python · scikit-learn · pandas · NumPy · PySide6
 
 ## AI assistance
 
-Carbo is a revival of an older personal project with assistance from GPT Sol, primarily for the GUI implementation, with additional support for training code, documentation and packaging.
-
-This project is a prototype for learning and experimentation only. It is not intended for production use.
+Carbo is a revival of an older personal project with assistance from GPT Sol, primarily for the GUI implementation, with additional support for training code, documentation and packaging. This project is a prototype for learning and experimentation only. It is not intended for production use.
 
 [MIT License](LICENSE)
