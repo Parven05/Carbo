@@ -20,7 +20,7 @@ On Linux or macOS, use `python3 -m venv .venv` and `.venv/bin/python` in the rem
 
 ## First experiment
 
-Choose Production, select **Compare all models**, keep the default test size and seed, and click **Train and evaluate**. The table compares error metrics across models.
+Select Production, choose **Compare all models**, and keep the default test size and seed. Then, click **Train and evaluate**. The table compares error metrics across models.
 
 Run the same experiment from a terminal:
 

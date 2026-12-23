@@ -61,6 +61,6 @@ The prediction table shows a calculated target, the model's prediction and the d
 
 ## Evaluation limitations
 
-The draft dataset targets are calculated from the same numeric inputs supplied to the model. Consequently, a high R² on a held-out split measures how well the model approximates those calculated values. Real-world accuracy would require independently measured emissions and validation on representative data.
+The draft dataset targets are calculated from the same numeric inputs supplied to the model. Therefore, a high R² on a held-out split measures how well the model approximates those calculated values. Real-world accuracy would require independently measured emissions and validation on representative data.
 
-Each experiment uses a single holdout split. Comparing results across several random seeds can reveal sensitivity to the chosen split.
+Each experiment uses one holdout split. Comparing results across several random seeds can show how sensitive the results are to the chosen split.

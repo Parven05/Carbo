@@ -28,6 +28,6 @@ Each run returns an `Experiment` containing row counts, actual target values and
 
 ## Extending the experiment
 
-Dataset feature definitions live in the `DATASETS` dictionary. Regressor constructors live in `MODELS`. Keep new model constructors compatible with the seed argument and the preprocessing pipeline. The shared training function can then run the same experiment from either interface.
+The dataset feature definitions are stored in the `DATASETS` dictionary. Regressor constructors are found in the `MODELS` dictionary. Ensure that new model constructors are compatible with the seed argument and the preprocessing pipeline. Then, the shared training function can run the same experiment from either interface.
 
 The draft datasets use calculated targets. See [learning regression](guide.md) for interpreting the evaluation.
