@@ -38,8 +38,4 @@ See the [AI declaration](AI-DECLARATION.md) for details of AI involvement in the
 | `docs/`            | Learning guide and screenshots                  |
 | `requirements.txt` | Python dependencies                             |
 
-## Stack
-
-Python · scikit-learn · pandas · NumPy · PySide6
-
 [MIT License](LICENSE)
