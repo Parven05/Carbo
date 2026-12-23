@@ -1,6 +1,7 @@
 # Carbo
 
 [![AI-DECLARATION: pair](https://img.shields.io/badge/䷼%20AI--DECLARATION-pair-ffedd5?labelColor=ffedd5)](https://ai-declaration.md)
+[![Maintenance: inactive](https://img.shields.io/badge/maintenance-inactive-orange)](#project-status)
 
 An educational Python desktop application for training and evaluating regression models on draft construction datasets. It uses PySide6 and scikit-learn to explore supervised learning.
 
@@ -35,6 +36,10 @@ Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 | [Getting started](docs/getting-started.md) | Installation, desktop and terminal usage |
 | [Architecture](docs/architecture.md) | Application components and training pipeline |
 | [Learning regression](docs/guide.md) | Datasets, models, metrics and evaluation limitations |
+
+## Project status
+
+Active development and maintenance have ended. The source code and documentation remain available for learning and reference. Feel free to fork and improve the project under its license.
 
 ## AI declaration
 
