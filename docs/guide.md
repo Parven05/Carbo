@@ -1,8 +1,10 @@
 # Learning regression with Carbo
 
+[Back to README](../README.md)
+
 Carbo uses **supervised learning** to teach a model how to predict a numerical value. This type of prediction is called regression.
 
-## 1. Understand the data
+## Understand the data
 
 Each row in a dataset represents an example. The **features** are its inputs, and the **target** is the value the model learns to predict.
 
@@ -14,7 +16,7 @@ target = mass × emission factor
 
 The five draft datasets cover production, factory transport, manufacturing, site transport and construction. Their calculated targets make them suitable for learning how models approximate a formula.
 
-## 2. Train a model
+## Train a model
 
 1. Choose a dataset in Carbo.
 2. Select a regressor, or choose **Compare all models**.
@@ -25,7 +27,7 @@ Carbo removes invalid and duplicate rows, then splits the remaining data into a 
 
 In the training pipeline, category names become numerical indicators through one-hot encoding, and numerical features are scaled. Both transformations are fitted on the training set. Using the same random seed reproduces the split.
 
-## 3. Compare models
+## Compare models
 
 | Model | How it learns |
 | --- | --- |
@@ -38,7 +40,7 @@ In the training pipeline, category names become numerical indicators through one
 
 The mean baseline provides a starting point for comparison.
 
-## 4. Read the results
+## Read the results
 
 | Metric | Meaning | Better value |
 | --- | --- | --- |
@@ -50,7 +52,7 @@ An R² score of 0.9806 indicates that roughly 98% of the variation in the held-o
 
 The prediction table shows a calculated target, the model's prediction and the difference between them.
 
-## 5. Experiment
+## Experiment
 
 - Compare all models on the same dataset and split.
 - Change the test size or random seed and observe how results change.
@@ -58,5 +60,3 @@ The prediction table shows a calculated target, the model's prediction and the d
 - Try another dataset to see how different features affect performance.
 
 Carbo evaluates models on calculated targets from draft datasets. Measured emissions data would be needed to evaluate real-world prediction accuracy.
-
-[Back to the project](../README.md)

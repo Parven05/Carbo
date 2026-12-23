@@ -2,7 +2,17 @@
 
 [![AI-DECLARATION: pair](https://img.shields.io/badge/䷼%20AI--DECLARATION-pair-ffedd5?labelColor=ffedd5)](https://ai-declaration.md)
 
-An educational prototype for training and evaluating machine learning models using draft construction datasets. It is intended for learning and experimentation only.
+An educational Python desktop application for training and evaluating regression models on draft construction datasets. It uses PySide6 and scikit-learn to explore supervised learning.
+
+![Carbo preview](docs/images/carbo.png)
+
+## Features
+
+- Five datasets covering construction-related stages
+- Six regressors, including a mean baseline
+- Reproducible training and test splits
+- Model comparison using MAE, RMSE and R²
+- Desktop interface and command-line experiments
 
 ## Getting started
 
@@ -14,28 +24,22 @@ py -3.12 -m venv .venv
 .venv\Scripts\python main.py
 ```
 
-Run an experiment from the terminal.
+Run a terminal experiment with `.venv\Scripts\python main.py train --dataset production`.
 
-```powershell
-.venv\Scripts\python main.py train --dataset production
-```
+Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 
 ## Documentation
 
-Start with the [beginner's guide](docs/guide.md) to learn how the models are trained, how to run an experiment and how to interpret the results.
+| Guide | Description |
+| --- | --- |
+| [Getting started](docs/getting-started.md) | Installation, desktop and terminal usage |
+| [Architecture](docs/architecture.md) | Application components and training pipeline |
+| [Learning regression](docs/guide.md) | Datasets, models and evaluation metrics |
 
-See the [AI declaration](AI-DECLARATION.md) for details of AI involvement in the project.
+## AI declaration
 
-## Project structure
+AI contributed to the project's collaborative development and documentation. See the [AI declaration](AI-DECLARATION.md) for details.
 
-| File or folder     | Purpose                                         |
-| ------------------ | ----------------------------------------------- |
-| `main.py`          | Application entry point                         |
-| `app.py`           | Desktop interface                               |
-| `training.py`      | Data preparation, model training and evaluation |
-| `styles.qss`       | Interface styles                                |
-| `data/`            | Five datasets and the source workbook           |
-| `docs/`            | Learning guide and screenshots                  |
-| `requirements.txt` | Python dependencies                             |
+## License
 
-[MIT License](LICENSE)
+Licensed under the [MIT License](LICENSE).
