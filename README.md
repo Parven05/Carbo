@@ -34,14 +34,7 @@ Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 | --- | --- |
 | [Getting started](docs/getting-started.md) | Installation, desktop and terminal usage |
 | [Architecture](docs/architecture.md) | Application components and training pipeline |
-| [Learning regression](docs/guide.md) | Datasets, models and evaluation metrics |
-
-## Limitations
-
-- **Data quality.** The draft datasets contain calculated targets and may not represent measured real-world emissions.
-- **Model evaluation.** The models learn a formula from features also used to construct the target. High R² on held-out draft rows cannot establish real-world accuracy. See [Learning regression](docs/guide.md).
-- **Generalization.** A single seeded holdout split is used. Evaluation across multiple independent datasets or split seeds remains future work.
-- **Scope.** The application supports educational regression experiments. Model persistence, deployment and production carbon-accounting validation are outside its current workflow.
+| [Learning regression](docs/guide.md) | Datasets, models, metrics and evaluation limitations |
 
 ## AI declaration
 
