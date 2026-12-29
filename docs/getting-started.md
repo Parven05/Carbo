@@ -31,6 +31,4 @@ Run the same experiment from a terminal:
 
 Dataset keys are `production`, `factory_transport`, `manufacturing`, `site_transport` and `construction`.
 
-If Python reports a missing dependency, install the requirements using the same virtual environment that launches Carbo.
-
 Compare models on the same split. Lower MAE and RMSE mean smaller errors. Try several random seeds to check how much the results vary.
