@@ -13,4 +13,4 @@ python main.py
 
 [AI assisted](AI-DECLARATION.md) with the interface, training code, packaging, and documentation.
 
-Archived · [MIT](LICENSE)
+<sub>Archived · [MIT](LICENSE)</sub>
