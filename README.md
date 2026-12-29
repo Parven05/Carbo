@@ -1,6 +1,6 @@
 # Carbo
 
-A Python desktop app for comparing regression models on sample construction emissions data. For learning only.
+Carbo helps you learn regression by comparing models on sample construction emissions data. The targets are calculated from the inputs, so the scores don’t measure real-world accuracy.
 
 ![Carbo preview](docs/images/carbo.png)
 
